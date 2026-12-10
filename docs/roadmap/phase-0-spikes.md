@@ -6,11 +6,11 @@
 
 ## KEY
 
-- [ ] Pin `yubikit = "=1.0.0-beta.0"`. Enumerate keys over PC/SC (`pcscd`) and HID on Linux; read model, serial, firmware, form factor, NFC and enabled applets.
-- [ ] Linux access without root: what happens when `pcscd` isn't running, and whether the distro's udev rules let a normal user open the FIDO HID device. Record the error each case gives.
+- [ ] Pin `yubikit = "=1.0.0-beta.0"`. Enumerate keys over PC/SC (`pcscd`) and HID on Linux; read model, serial, firmware, form factor, NFC and enabled applets. *Started: pinned and building on Fedora 45 in `spikes/key-port/` (`cargo run -- detect`); waiting for a key.*
+- [ ] Linux access without root: what happens when `pcscd` isn't running, and whether the distro's udev rules let a normal user open the FIDO HID device. Record the error each case gives. *Started: `yubikit` reports a stopped `pcscd` as "no key"; the spike checks the service separately. To confirm on a key.*
 - [ ] One real operation per applet: OATH list + calculate; CTAP2 `getInfo` + list stored passkeys; PIV import key + certificate into 9c and verify a test signature; OpenPGP key import; YubiOTP read slot config and swap slots.
 - [ ] e.firma through `yubikit`: import the RSA 2048 key + `.cer` into 9c and verify a test signature on the YubiKey 5. (YubiKey 4 stays unchecked: no hardware.)
-- [ ] `scdaemon`: reproduce "GnuPG holds the key" on Linux; find a reliable detection signal and the least invasive fix.
+- [ ] `scdaemon`: reproduce "GnuPG holds the key" on Linux; find a reliable detection signal and the least invasive fix. *Started: `yubikit` surfaces a PC/SC sharing violation as `CcidUnavailable`, mapped to "busy in another program" in `spikes/key-port/`. To confirm on a key.*
 - [ ] D7: write down the `yubikit` gaps found and the fallback trigger.
 
 ## VAULT
@@ -18,7 +18,7 @@
 - [ ] D1: implement a custom age `Identity` whose key step runs on the card. Prove compatibility both ways: a file written by the app opens with `age-plugin-yubikey` (PIV) and `age-plugin-fido2-hmac` (FIDO2), and files from those plugins open in the app. If the API doesn't allow it, prototype the plugin-protocol fallback.
 - [ ] D2: compare the PIV, FIDO2 and OpenPGP options on the hardware matrix (which keys support each, plugin availability). Pick what ships in M2 and what the app recommends; note that the Windows admin prompt is unknown until M5 (see overview risk).
 - [ ] D3: build a card-ready Curve25519 OpenPGP certificate in memory with each candidate library, import it to a key, and check GnuPG and Thunderbird accept it.
-- [ ] D4: build a self-signed P-256 certificate for 9a with each candidate library; check SSH accepts it.
+- [x] D4: build a self-signed P-256 certificate for 9a with each candidate library; check SSH accepts it. *Done: `x509-cert` ([decision](../decisions/2026-12-07-piv-certificate-library.md), `spikes/piv-cert/`). SSH reads the public key; SSH sign-in with the certificate on a YubiKey waits for hardware.*
 
 ## UI + PLATFORM
 
@@ -37,8 +37,8 @@ Not blocked by any spike; starts now so M1 wireframes rest on tested ideas.
 
 ## SHEET
 
-- [ ] D5: render `recovery-sheet.typ` with `example.json` from Rust, offline, fonts bundled. Compare against `example-es.pdf` / `example-en.pdf`.
-- [ ] Generate the `qr_svg` values from an `otpauth://` URI in Rust.
+- [x] D5: render `recovery-sheet.typ` with `example.json` from Rust, offline, fonts bundled. Compare against `example-es.pdf` / `example-en.pdf`. *Done: embed the `typst` crate ([decision](../decisions/2026-12-07-recovery-sheet-rendering.md), `spikes/sheet-render/`); compared pixel by pixel against the Typst CLI.*
+- [x] Generate the `qr_svg` values from an `otpauth://` URI in Rust. *Done in `spikes/sheet-render/` (`--qr`). Still to do: scan the printed codes with a reader.*
 
 ## CONTENT
 
