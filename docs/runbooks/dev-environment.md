@@ -1,5 +1,7 @@
 # Development environment
 
+> Developing on Fedora, or on a smaller machine? [dev-environment-fedora.md](dev-environment-fedora.md) adapts this runbook to a Fedora 45 host with 8 threads and 15 GiB RAM: `dnf` package names, tools Fedora doesn't package, and one VM guest at a time.
+
 Software needed to build Kenaz and test it on virtual machines. Development happens on an Arch Linux host; every test scenario (distros, desktop environments, ARM64 Linux, later Windows) runs in a VM with the YubiKeys passed through over USB.
 
 Reference host: AMD Ryzen 9 7900X3D (24 threads), 90 GiB RAM, KVM available. Package names below are Arch's, checked against the repos on 2026-11-09.

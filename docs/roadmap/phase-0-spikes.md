@@ -4,7 +4,7 @@
 
 **Depends on:** nothing. All lanes start at once.
 
-**Status: in progress.** See the [2026-11-09 evidence report](../reports/2026-11-09-m0-progress.md) for runnable spikes, results and blockers. D5 is decided; D1–D4 and D7 remain open. Host-only software runs do not satisfy hardware or guest gates, and U0 has not run.
+**Status: in progress.** See the [2026-11-09 evidence report](../reports/2026-11-09-m0-progress.md) for runnable spikes, results and blockers. D5 is decided; D1–D4 and D7 remain open. Host-only software runs do not satisfy hardware or guest gates, and U0 has not run. Groundwork for M1, not phase 0 evidence: the [KeyPort draft report](../reports/2026-12-07-m0-key-port.md) (fake keys and the W2 two-key flow, `spikes/key-port`).
 
 ## KEY
 

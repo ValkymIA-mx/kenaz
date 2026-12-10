@@ -1,0 +1,15 @@
+[package]
+name = "key-port"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "M0 spike: draft KeyPort trait, in-memory fake key, and a yubikit-backed implementation"
+
+# Standalone: not part of the (future) Kenaz workspace.
+[workspace]
+
+[dependencies]
+yubikit = "=1.0.0-beta.0"
+# Used directly only to tell "smart card service not running" apart from "no key",
+# which yubikit's device listing reports the same way.
+pcsc = "2"
