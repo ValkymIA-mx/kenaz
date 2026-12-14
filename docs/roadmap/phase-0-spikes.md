@@ -4,7 +4,7 @@
 
 **Depends on:** nothing. All lanes start at once.
 
-**Status: in progress.** See the [2026-11-09 evidence report](../reports/2026-11-09-m0-progress.md) for runnable spikes, results and blockers. D5 is decided; D1–D4 and D7 remain open. Host-only software runs do not satisfy hardware or guest gates, and U0 has not run. Groundwork for M1, not phase 0 evidence: the [KeyPort draft report](../reports/2026-12-07-m0-key-port.md) (fake keys and the W2 two-key flow, `spikes/key-port`).
+**Status: in progress.** See the [2026-11-09 evidence report](../reports/2026-11-09-m0-progress.md) for runnable spikes, results and blockers. D5 is decided; D1–D4 and D7 remain open. Host-only software runs do not satisfy hardware or guest gates, and U0 has not run. VM lab: LX1 is provisioned with a `clean` snapshot and runs the baseline-built UI spike; LX2 and USB redirection with real keys remain ([platform report](../reports/2026-11-09-m0-platform.md#baseline-container-builds--2026-12-14)). Groundwork for M1, not phase 0 evidence: the [KeyPort draft report](../reports/2026-12-07-m0-key-port.md) (fake keys and the W2 two-key flow, `spikes/key-port`).
 
 ## KEY
 
@@ -25,7 +25,7 @@
 ## UI + PLATFORM
 
 - [ ] VM lab per the [development environment](../runbooks/dev-environment.md): hypervisor, guests LX1 and LX2, USB redirection of both key models, `clean` snapshots.
-- [ ] Slint window with one `@tr` string switching es/en through gettext, run on Linux x86-64 and cross-built for aarch64.
+- [x] Slint window with one `@tr` string switching es/en through gettext, run on Linux x86-64 and cross-built for aarch64.
 - [ ] QR from screen on Linux through the Wayland screenshot portal (X11 is not supported), on LX1 and LX2, with the spike built in a container no newer than those guests (not natively on Arch). Record the permission prompts the user will see.
 - [ ] D14 input: on LX1, check what Slint exposes to Orca (a button, a text field, a live "touch your key" message), keyboard-only navigation with visible focus, and fractional scaling (125%, 150%) under Wayland. Record what works and what needs upstream fixes.
 

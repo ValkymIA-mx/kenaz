@@ -32,6 +32,12 @@ On 8 threads a first build of the workspace (Slint, Typst, `yubikit`) takes a wh
 A native Fedora 45 build links against Fedora's glibc (2.44) and system libraries, which are newer than Ubuntu LTS or Debian stable ship, so it can fail to start there with `GLIBC_2.xx not found`. Native host builds are for the host only (unit tests, spikes).
 
 - **Baseline:** the tested release with the oldest glibc (D12 in the [roadmap](../roadmap/overview.md#decisions-to-record)); with the version policy below that is usually Ubuntu LTS or Debian stable. Run `ldd --version` in each Linux guest, record the result here, and re-check whenever a guest moves to a new release.
+
+  | Guest | Release | glibc (`ldd --version`) | Desktop | Recorded |
+  |---|---|---|---|---|
+  | LX1 | Ubuntu 26.04.1 LTS | 2.43 (`2.43-2ubuntu2.8`) | GNOME Shell 50.1, Wayland | 2026-12-14 |
+  | LX2 | not created yet | | | |
+  | LX5 | not created yet (M1); Debian 13 ships 2.41 | | | |
 - **Images:** one Containerfile per target in the repository, `FROM` that distro release (pinned, not `latest`), with the dev packages installed: `libpcsclite-dev`, `libudev-dev`, `libfontconfig-dev`, `libwayland-dev` (or the distro's names). For aarch64 the image uses multiarch (`dpkg --add-architecture arm64`) and the cross linker.
 - **Build:** `cross build --target x86_64-unknown-linux-gnu` and `--target aarch64-unknown-linux-gnu`, with `Cross.toml` pointing each target at its Containerfile. `cross` runs the containers through `podman` (set `CROSS_CONTAINER_ENGINE=podman` if it doesn't pick it up on its own).
 - **Check before a guest run**, on the host:
