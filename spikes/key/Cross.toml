@@ -1,0 +1,8 @@
+# Guest builds run in pinned baseline containers, never natively on the host.
+# See docs/runbooks/dev-environment-fedora.md, "Guest test builds".
+# Build with: CROSS_CONTAINER_ENGINE=podman cross build --locked --target <triple>
+[target.x86_64-unknown-linux-gnu]
+dockerfile = { file = "containers/x86_64-unknown-linux-gnu.Containerfile", context = "containers" }
+
+[target.aarch64-unknown-linux-gnu]
+dockerfile = { file = "containers/aarch64-unknown-linux-gnu.Containerfile", context = "containers" }

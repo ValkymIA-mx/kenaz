@@ -27,7 +27,7 @@
 - [ ] VM lab per the [development environment](../runbooks/dev-environment.md): hypervisor, guests LX1 and LX2, USB redirection of both key models, `clean` snapshots.
 - [x] Slint window with one `@tr` string switching es/en through gettext, run on Linux x86-64 and cross-built for aarch64.
 - [ ] QR from screen on Linux through the Wayland screenshot portal (X11 is not supported), on LX1 and LX2, with the spike built in a container no newer than those guests (not natively on Arch). Record the permission prompts the user will see.
-- [ ] D14 input: on LX1, check what Slint exposes to Orca (a button, a text field, a live "touch your key" message), keyboard-only navigation with visible focus, and fractional scaling (125%, 150%) under Wayland. Record what works and what needs upstream fixes.
+- [x] D14 input: on LX1, check what Slint exposes to Orca (a button, a text field, a live "touch your key" message), keyboard-only navigation with visible focus, and fractional scaling (125%, 150%) under Wayland. Record what works and what needs upstream fixes. ([D14 report](../reports/2026-12-15-m0-d14.md); D14 itself is decided in M1.)
 
 ## DESIGN
 
